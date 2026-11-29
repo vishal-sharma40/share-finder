@@ -1,0 +1,14 @@
+0)  Set-ExecutionPolicy -Scope Process Bypass          ← first run in a new session
+1)  .\ShareHunt.ps1 -SelfTest                          ← verify, zero network traffic
+2)  .\ShareHunt.ps1 -Discover -Threads 20 -Depth 2     ← full AD audit
+3)  .\ShareHunt.ps1 -Target fs01,10.10.20.15           ← explicit hosts
+4)  .\ShareHunt.ps1 -HostFile .\hosts.txt -Threads 50  ← host list
+5)  .\ShareHunt.ps1 -Discover -NoDirectoryEnum         ← fast: shares + ACLs only
+6)  .\ShareHunt.ps1 -Discover -Depth 3 -OutputDirectory C:\Engagement\ShareAudit
+7)  .\ShareHunt.ps1 -Discover -Credential (Get-Credential)  (+ runas /netonly note)
+8)  powershell -NoProfile -ExecutionPolicy Bypass -File .\ShareHunt.ps1 -Discover
+9)  custom -ExcessiveGroups / -HighRiskShares / -InterestingFilePatterns example
+10) -HostFile + -RunspaceTimeoutSeconds example
+
+OUTPUTS: Hosts.csv · Shares.csv · ShareACLs.csv · InterestingFiles.csv · ShareHuntReport.html
+HELP:    Get-Help .\ShareHunt.ps1 -Examples / -Detailed   ← the comment-based help already in the header
